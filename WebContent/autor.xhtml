@@ -1,0 +1,35 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"> 
+
+<ui:composition template="/template.xhtml">
+<ui:define name="titulo">Gerenciar Autores</ui:define>
+<ui:define name="conteudo">
+	<p:growl life="4000" id="msg" showDetail="true"></p:growl> 
+	<h:form>
+	<h:panelGrid columns="2">
+		<p:outputLabel value="Nome:" for="nome"/>
+		<p:inputText value="#{autorBean.autor.nome}" 
+			required="true" id="nome" requiredMessage="Nome é Obrigatório!"/>
+		<p:outputLabel value="Nacionalidade:"/>
+		<p:inputText value="#{autorBean.autor.nacionalidade}"/>
+		<p:commandButton action="#{autorBean.gravar()}" value="Gravar"
+						process="@form" update="@form, formLista, msg"/>	
+	</h:panelGrid>
+	</h:form>	
+	<h:form id="formLista">
+	<p:dataTable value="#{autorBean.autores}" var="autorAtual">
+		<p:column headerText="Nome">
+			<h:outputText value="#{autorAtual.nome}" />
+		</p:column>		
+		<p:column headerText="Nacionalidade">
+			<h:outputText value="#{autorAtual.nacionalidade}" />
+		</p:column>
+	</p:dataTable>
+	</h:form>
+</ui:define>
+</ui:composition>
+</html>

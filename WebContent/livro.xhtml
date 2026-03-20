@@ -1,0 +1,64 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"> 
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:p="http://primefaces.org/ui"> 
+
+<ui:composition template="/template.xhtml">
+<ui:define name="titulo">Gerenciar Autores</ui:define>
+<ui:define name="conteudo">
+	<p:growl life="4000" id="msg" showDetail="true"></p:growl> 
+	<h:form>
+	<h:panelGrid columns="2">
+		<p:outputLabel value="Título:"/>
+		<p:inputText value="#{livroBean.livro.titulo}"/>
+		<p:outputLabel value="Preço:"/>
+		<p:inputNumber value="#{livroBean.livro.preco}" symbol="R$" 
+			decimalPlaces="2" decimalSeparator=","/>
+		<p:outputLabel value="Data de Publicação:"/>
+		<p:datePicker value="#{livroBean.livro.dataPublicacao}"/>
+		<p:outputLabel value="Autores:"/>
+		<p:selectCheckboxMenu value="#{livroBean.livro.autores}" label="Selecione...">
+					<f:selectItems value="#{livroBean.autores}" var="autor"
+						itemLabel="#{autor.nome}" />
+		</p:selectCheckboxMenu>
+		<p:commandButton value="Gravar" action="#{livroBean.gravar()}" 
+			process="@form" update="@form, msg, formLista" styleClass="botaoVermelho"/>		
+	</h:panelGrid>
+	</h:form>
+	<h:form id="formLista">
+	<p:dataTable paginator="true" value="#{livroBean.livros}" var="livroAtual">
+		<p:column headerText="Título">
+			<h:outputText value="#{livroAtual.titulo}" />
+		</p:column>
+		<p:column headerText="Preço">
+			<h:outputText value="#{livroAtual.preco}" >
+				<f:convertNumber type="currency" currencySymbol="R$"/>
+			</h:outputText>
+		</p:column>
+		<p:column headerText="Data de Publi">
+			<h:outputText value="#{livroAtual.dataPublicacao}">
+				<f:convertDateTime pattern="dd/MM/YYYY"/>
+			</h:outputText>
+		</p:column>
+		<p:column headerText="Ações">
+			<p:commandButton action="#{livroBean.exibirAutoresDoLivro(livroAtual)}" 
+				value="Exibir Autores" process="@form" update="@form"	
+				oncomplete="PF('livroDlg').show()"/>
+		</p:column>
+	</p:dataTable>
+	
+	<p:dialog widgetVar="livroDlg" modal="true" width="50%" dynamic="true">
+		<p:dataTable value="#{livroBean.livroAux.autores}" var="autor">
+			<p:column headerText="Nome do Autor">
+				<h:outputText value="#{autor.nome}" />
+			</p:column>	
+		</p:dataTable>
+	</p:dialog>
+	
+	</h:form>
+	
+</ui:define>
+</ui:composition> 
+</html>
